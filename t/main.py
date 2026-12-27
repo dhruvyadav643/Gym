@@ -1,8 +1,15 @@
 import mediapipe  # noqa: F401 - must be imported before pyarrow/pandas on Windows to avoid DLL init error
 import streamlit as st
 import os
+import sys
 import time
 import pandas as pd
+
+# Ensure the project root is on sys.path (needed when running t/main.py directly or on Streamlit Cloud)
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from services.auth.login_wall import render_login_wall
 from services.state.session_defaults import initial_session_defaults
 from services.config.workout_config import EXERCISE_OPTIONS
