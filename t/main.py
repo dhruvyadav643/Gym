@@ -92,6 +92,7 @@ def main():
                 st.session_state.reps_per_set = int(plan_reps)
                 st.session_state.reps = 0
                 st.session_state.workout_started = True
+                st.session_state.workout_session_id = st.session_state.get("workout_session_id", 0) + 1
                 st.session_state.set_cycle_started_at = time.time()
                 st.session_state.last_saved_sets_completed = 0
 
@@ -211,11 +212,17 @@ def main():
             unsafe_allow_html=True,
         )
     else:
+        session_id = st.session_state.get("workout_session_id", 0)
         context = webrtc_streamer(
-            key="exercise-analysis",
+            key=f"exercise-analysis-{session_id}",
             mode=WebRtcMode.SENDRECV,
             video_processor_factory=VideoProcessorClass,
-            rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
+            rtc_configuration={
+                "iceServers": [
+                    {"urls": ["stun:stun.l.google.com:19302"]},
+                    {"urls": ["stun:stun1.l.google.com:19302"]},
+                ]
+            },
             media_stream_constraints={
                 "video": True,
                 "audio": False
