@@ -179,3 +179,18 @@ div[role="menuitem"] {
   background-color: #181D2A !important;
   color: #fff;
 }
+
+/* =========================================================
+   HIDE STREAMLIT TOOLBAR (Fork, GitHub, Menu)
+========================================================= */
+
+[data-testid="stToolbarActions"],
+[data-testid="stToolbarActionButton"],
+[data-testid="stActionButtonIcon"],
+[data-testid="stMainMenu"],
+[data-testid="stAppDeployButton"],
+#MainMenu,
+footer {
+  display: none !important;
+  visibility: hidden !important;
+}
